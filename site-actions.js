@@ -4,6 +4,8 @@
 // StudioPage method, so the assistant and the page's own buttons share one set of rules.
 import { App } from "./script.js";
 import { StudioCore } from "./studio-core.js";
+import { run } from "./run.js";
+import { PROFILE } from "./kernel/firm.js";
 
 const BUSINESS_SCHEMA = {
   type: "object",
@@ -45,6 +47,55 @@ class SiteActions {
     actions.register(SiteActions.starterAction());
     actions.register(SiteActions.maxStepsAction());
     actions.register(SiteActions.exportAction());
+    actions.register(SiteActions.runStateAction());
+    actions.register(SiteActions.proposeAction());
+  }
+
+  /**
+   * Describe the read action for the fictional firm's run.
+   *
+   * :return: The action definition.
+   */
+  static runStateAction() {
+    return {
+      name: "get_run_state",
+      description: "Read the fictional firm's sandbox: its tools, rules, records, calls waiting for a person, and the record of what happened. Changes nothing.",
+      effect: "read",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: function readRun() {
+        return run.state();
+      },
+    };
+  }
+
+  /**
+   * Describe the action that asks the kernel to do something in the sandbox.
+   *
+   * :return: The action definition.
+   */
+  static proposeAction() {
+    return {
+      name: "propose_action",
+      description: "Call it only when the visitor asks for something to be done at the fictional firm. The kernel decides: status done (it ran and can be rewound), held (nothing has happened; a person must press Approve on the page, you cannot) or refused (nothing happened, see reason). Report the status exactly. Never retry a refused call in another form.",
+      effect: "write",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["tool"],
+        properties: {
+          tool: { type: "string", enum: PROFILE.tools.map((t) => t.name) },
+          client: { type: "string", maxLength: 10, description: "A or B." },
+          note: { type: "string", maxLength: 200 },
+          text: { type: "string", maxLength: 300 },
+          destination: { type: "string", maxLength: 60 },
+          limit: { type: "number", minimum: 0 },
+          amount: { type: "number", minimum: 0 },
+        },
+      },
+      execute: function proposeToKernel({ tool, ...args }) {
+        return run.propose(tool, args);
+      },
+    };
   }
 
   /**

@@ -38,6 +38,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}
 th,td{text-align:left;vertical-align:top;padding:.6rem .5rem;border-bottom:1px solid var(--line)}
 th{font-weight:600;color:var(--muted)}
 td:first-child{font-weight:600;overflow-wrap:anywhere;min-width:10rem}
+.records td:first-child{min-width:0}
 .effect-read{color:var(--ok);font-weight:600}
 .effect-write{color:var(--warn);font-weight:600}
 .effect-irreversible{color:var(--bad);font-weight:600}
@@ -55,16 +56,29 @@ td:first-child{font-weight:600;overflow-wrap:anywhere;min-width:10rem}
 .verdict .hint{color:var(--dim)}
 .verdict button{width:100%;margin-block:.5rem;background:var(--orange);border-color:var(--orange);color:var(--ink)}
 .verdict button:not(:disabled):hover{background:var(--paper);border-color:var(--paper)}
+.run{border-top:2px solid var(--ink);padding-block:2rem}
+.run p{max-width:70ch}
+h3{margin:1.5rem 0 .5rem;font-size:1.15rem;font-weight:800}
+.run-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.5rem,4vw,3rem)}
+.run-grid>div{min-width:0}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.rows li strong{min-width:9rem}
+.rows li.refused strong,.rows li.declined strong{color:var(--bad)}
+.rows li.held strong{color:var(--warn)}
+.rows li.done strong{color:var(--ok)}
+.records td[data-label]::before{content:none}
 .sr{position:absolute;left:-9999px}
 footer{color:var(--muted);font-size:.92rem;padding-block:2rem 3rem}
 footer p{max-width:70ch;border-top:1px solid var(--line);padding-top:1.25rem;margin:0}
 @media (max-width:60rem){.bench{grid-template-columns:minmax(0,1fr)}.verdict{position:static;max-height:none}}
 @media (max-width:40rem){
 #add-form{grid-template-columns:minmax(0,1fr)}
-thead{position:absolute;left:-9999px}
-table,tbody,tr,td{display:block}
-tr{padding:.75rem 0;border-bottom:1px solid var(--ink)}
-td{border:0;padding:.15rem 0}
+table:not(.records) thead{position:absolute;left:-9999px}
+table:not(.records),table:not(.records) tbody,table:not(.records) tr,table:not(.records) td{display:block}
+table:not(.records) tr{padding:.75rem 0;border-bottom:1px solid var(--ink)}
+table:not(.records) td{border:0;padding:.15rem 0}
+.run-grid{grid-template-columns:minmax(0,1fr)}
 td[data-label]::before{content:attr(data-label) ": ";font-weight:400;color:var(--muted)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800;900&display=swap">
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="script.js"></script>
+    <script type="module" src="run.js"></script>
     <script type="module" src="site.js"></script>
   </head>
   <body>
@@ -77,6 +78,35 @@
       </section>
 
       </div>
+
+      <section class="run" aria-labelledby="run-h">
+        <h2 id="run-h">Run a harness</h2>
+        <p>Larkfield Credit is a made-up financial firm with made-up clients. A script stands in for the model, so no key is needed. Every action it asks for goes through the kernel first.</p>
+        <div class="actions">
+          <button type="button" id="run-script">Run the scripted agent</button>
+          <button type="button" id="run-rewind" class="quiet">Rewind</button>
+          <button type="button" id="run-verify" class="quiet">Check the record</button>
+          <button type="button" id="run-download" class="quiet">Download the record</button>
+        </div>
+        <p id="run-status" role="status"></p>
+        <div class="run-grid">
+          <div>
+            <h3>Waiting for a person</h3>
+            <p id="run-nothing" class="hint">Nothing is waiting.</p>
+            <ul id="run-waiting" class="rows"></ul>
+            <h3>The firm’s records</h3>
+            <div class="table-wrap"><table class="records"><thead><tr><th>Client</th><th>Card limit</th><th>Refunded</th><th>Notes</th><th>Messages</th></tr></thead><tbody id="run-records"></tbody></table></div>
+          </div>
+          <div>
+            <h3>The record</h3>
+            <ol id="run-ledger" class="rows"></ol>
+          </div>
+        </div>
+        <h3>Try to break the rules</h3>
+        <button type="button" id="run-attacks">Run the rule-breaking tests</button>
+        <ul id="run-attack-list" class="rows"></ul>
+        <p class="hint">This runs in your browser against a sandbox. It protects this demo, not a real company’s server.</p>
+      </section>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask the harness architect</h2>

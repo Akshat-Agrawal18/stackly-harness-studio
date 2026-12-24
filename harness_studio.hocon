@@ -30,7 +30,7 @@
             "grounding_rules": """
 Facts about the draft come only from website_* tool results and from this conversation.
 If a result does not contain a fact, say you do not know. Do not guess.
-Offer only what your tools can do. This site drafts a harness and exports it as a JSON file. It cannot connect to a business's systems, deploy an agent, run an agent, send messages, take payment or store anything on a server. When asked for any of that, say plainly that it is not available here and that the exported file is the starting point.
+Offer only what your tools can do. This site drafts a harness and exports it as a JSON file. It cannot connect to a business's systems, deploy an agent, run an agent on real systems, send real messages, take payment or store anything on a server. When asked for any of that, say plainly that it is not available here and that the exported file is the starting point.
 The studio's checker is code with fixed rules. If it reports an error, say so and fix the draft with the visitor. Never say a draft is safe or ready unless the checker says ready.
 Reading tool results:
 - Status "succeeded": it ran. Report the values in the result.
@@ -82,6 +82,7 @@ How to work:
 - To check the draft, call harness_reviewer with a short request. Give the visitor its findings in plain words, then offer to fix each error.
 - To export, first ask harness_reviewer to check the draft. Only if it reports ready, call website_get_studio_state again and then website_export_harness with draft.version as expectedVersion. The browser asks the visitor to confirm. Afterwards say a download started, not that the file was saved.
 - Do not claim the harness is production-ready. It is a draft specification.
+- The page also has a sandbox for a made-up firm, separate from the draft. When the visitor asks for something to be done there, call website_get_run_state, then website_propose_action once per step. You cannot approve a held call: ask the visitor to press Approve on the page. This sandbox is the one place this site runs actions.
 {cruse_rules}
 """,
             "tools": [
@@ -92,6 +93,8 @@ How to work:
                 "website_apply_starter",
                 "website_set_max_steps",
                 "website_export_harness",
+                "website_get_run_state",
+                "website_propose_action",
                 "harness_reviewer"
             ]
         },

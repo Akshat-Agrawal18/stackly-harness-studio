@@ -26,6 +26,20 @@ Status: idea-stage prototype by Stackly. No customers, no company, nothing deplo
 | Callable by other agent sites | `bridge/` shares two stateless reads (`get_studio_state`, `lint_harness`) |
 | Fail closed, accurate outcomes | stale versions refused; "download started" is never reported as "saved" |
 
+## The kernel
+
+In the "Run a harness" section, an agent cannot touch the (fictional) firm's records directly.
+Each call goes through `kernel/kernel.js`:
+
+- Tools not in the harness, wrong or extra arguments, and calls past the step budget are refused.
+- The firm's rules are data in `kernel/firm.js`; each one blocks a call or holds it for a person.
+- Irreversible calls are always held. Only a button on the page can approve; no agent tool can.
+- Every call and refusal goes into a hash-chained record, so edits can be detected.
+- Rewind restores reversible writes and lists what it could not undo.
+
+`tests/kernel.test.mjs` includes the rule-breaking attempts that the page also runs. The kernel
+runs in the browser against a sandbox: it shows the design, it does not protect a real server.
+
 ## The two agents
 
 - `harness_architect` (front): talks to the visitor, edits the draft, exports on confirmation.
@@ -55,7 +69,7 @@ node <agentic-web>/skills/agentify-website/scripts/build_network.mjs harness_stu
 ## Limits
 
 - Static hosting only; no server, no storage, nothing is sent to Stackly.
-- It drafts a specification. It does not connect to a business's systems or deploy an agent.
+- It drafts a specification. It does not connect to a business's systems or deploy an agent. The run section uses the fictional firm's harness, not your draft.
 - Starter tools are illustrations written by Stackly, not data about real businesses.
 - The network file, including agent instructions, is public by design.
 
