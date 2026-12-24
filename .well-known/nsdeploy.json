@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harness_studio",
+      "front_man": "harness_architect",
+      "aliases": [
+        "harness_studio",
+        "harness_architect"
+      ],
+      "url": "harness_studio"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

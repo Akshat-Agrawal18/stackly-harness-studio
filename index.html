@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stackly Harness Studio: draft an AI harness built around your own business</title>
+    <meta name="description" content="An open agentic website. Your enterprise needs its own AI harness. Draft the start of one: which tools it may use, which need a human, and a deterministic check before you export it.">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <p class="eyebrow">Stackly · idea-stage prototype · open agentic website</p>
+      <h1>Harness Studio</h1>
+      <p class="lede"><strong>Your enterprise needs its own AI harness.</strong> A <strong>harness</strong> is the set of tools an AI agent may use in a business, and the rules around them. Draft one here by hand or by asking the assistant. A fixed checker, not the model, decides whether it is safe enough to export.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="profile-h">
+        <h2 id="profile-h">1. The business</h2>
+        <form id="profile-form" autocomplete="off">
+          <label>Business name <input id="profile-name" maxlength="80" placeholder="For example: Harbour Street Dental"></label>
+          <label>What should the agent do? <textarea id="profile-goal" maxlength="300" rows="2" placeholder="For example: answer patient questions and hold appointment slots"></textarea></label>
+          <label>Starter sector
+            <select id="profile-sector"><option value="">Choose a starter set…</option></select>
+          </label>
+          <button type="button" id="starter-button">Add starter tools</button>
+          <p class="hint">Starter tools are our illustrations of common tasks, not data about any real business. Edit or remove them.</p>
+        </form>
+      </section>
+
+      <section aria-labelledby="tools-h">
+        <h2 id="tools-h">2. The tools</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tool</th><th>Effect</th><th>Approval</th><th>Purpose</th><th>How to undo</th><th><span class="sr">Actions</span></th></tr></thead>
+            <tbody id="tool-rows"></tbody>
+          </table>
+        </div>
+        <p id="tool-empty" class="hint">No tools yet. Add starter tools above, add one below, or ask the assistant.</p>
+        <form id="add-form" autocomplete="off">
+          <label>Name <input name="name" required placeholder="check_stock"></label>
+          <label>Purpose <input name="purpose" required maxlength="200" placeholder="Check stock for one product."></label>
+          <label>Effect
+            <select name="effect">
+              <option value="read">read: looks something up</option>
+              <option value="write">write: changes something undoable</option>
+              <option value="irreversible">irreversible: needs a human</option>
+            </select>
+          </label>
+          <label>How to undo <input name="undo" maxlength="200" placeholder="Only for write tools"></label>
+          <button type="submit">Add tool</button>
+        </form>
+        <p id="form-message" role="alert" class="bad"></p>
+        <label class="inline">Step budget per request <input id="max-steps" type="number" min="1" max="30" value="12"></label>
+      </section>
+
+      <section aria-labelledby="check-h">
+        <h2 id="check-h">3. The check</h2>
+        <p id="lint-summary" role="status"></p>
+        <ul id="lint-list"></ul>
+        <p class="hint">The checker is plain code with fixed rules. It never calls a model, and an agent cannot talk it out of an error.</p>
+        <button type="button" id="export-button">Export harness as JSON</button>
+        <span id="draft-version" class="hint"></span>
+        <p id="last-export" role="status"></p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the harness architect</h2>
+        <p>Describe your business and the assistant drafts the tools for you, asks a second agent to review the draft, and exports it once you confirm.</p>
+        <p class="assistant-note">Your messages and this page's draft go to the LLM provider you choose in the settings below. Nothing else leaves your browser, and this site never sees your key. You confirm the export before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>An idea-stage prototype by Stackly. There are no customers and no company yet. It is a small, honest demonstration of the
+        <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">open agentic web specification</a>:
+        the agents are a public JSON file (<a href="harness_studio.network.json">harness_studio.network.json</a>), they run in your browser, and you choose the model and key.
+        Other agent sites can call this network: see <a href="agent-manifest.json">agent-manifest.json</a>.</p>
+    </footer>
+  </body>
+</html>

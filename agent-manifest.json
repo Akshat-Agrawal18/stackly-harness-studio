@@ -1,0 +1,78 @@
+{
+  "brand": "Stackly Harness Studio",
+  "networks": [
+    {
+      "name": "harness_studio",
+      "front_man": "harness_architect",
+      "hocon": "./harness_studio.network.json",
+      "description": "Describe a business use case and draft the tools, limits and approvals for an AI agent built for it. A fixed checker reviews the draft before you export it.",
+      "tags": ["agentified-website", "harness", "safety"],
+      "sample_queries": [
+        "I run a small restaurant. Start a harness for an agent that answers menu questions and holds tables.",
+        "Add a tool called send_sms_confirmation that sends a text to a guest, and check the draft.",
+        "Is my draft safe to export? Explain each finding.",
+        "Download my harness.",
+        "Can you also connect the harness to my live booking system and deploy it?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites may load this network; this site loads no other site's."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harness_studio",
+    "front_man": "harness_architect",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4fd8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "harness_studio",
+        "front_man": "harness_architect",
+        "aliases": ["harness_studio", "harness_architect"],
+        "url": "harness_studio"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_studio_state",
+      "lint_harness",
+      "set_profile",
+      "add_tool",
+      "remove_tool",
+      "apply_starter",
+      "set_max_steps",
+      "export_harness"
+    ]
+  }
+}
