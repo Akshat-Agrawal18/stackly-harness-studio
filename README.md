@@ -1,5 +1,7 @@
 # Stackly Harness Studio
 
+Live: https://stackly-harness-studio.vercel.app
+
 An open agentic website for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/).
 Stackly's view is that an enterprise needs its own AI harness, built around its use cases,
 its regulations and its way of working, not a general-purpose one. This studio is a small first
