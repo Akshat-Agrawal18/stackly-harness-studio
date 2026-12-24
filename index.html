@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Stackly Harness Studio: draft an AI harness built around your own business</title>
-    <meta name="description" content="An open agentic website. Your enterprise needs its own AI harness. Draft the start of one: which tools it may use, which need a human, and a deterministic check before you export it.">
+    <title>Stackly: custom AI harnesses for enterprises, with a working demo</title>
+    <meta name="description" content="Stackly builds AI harnesses around one company's use cases, regulations and personality, starting with UK regulated financial firms. Try the working demo.">
     <meta name="theme-color" content="#ed4e1d">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ed4e1d'/%3E%3Cpath d='M6 24h13a6 6 0 0 0 0-12H9' fill='none' stroke='%23150a07' stroke-width='3.5'/%3E%3Cpath d='M14 6l-6 6 6 6' fill='none' stroke='%23150a07' stroke-width='3.5'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,13 +18,61 @@
     <header class="top">
       <div class="wrap">
         <nav aria-label="Primary"><a class="mark" href="https://stackly-nine.vercel.app/">Stackly</a><a href="https://github.com/Akshat-Agrawal18/stackly-harness-studio">Code on GitHub</a></nav>
-        <h1>Draft your AI harness.</h1>
-        <p class="lede">List what an agent may do in your company. Fixed rules, not the model, decide if it can be exported.</p>
-        <div class="actions"><a class="btn solid" href="#profile-h">Start drafting</a><a class="btn" href="#assistant">Ask the assistant</a></div>
+        <h1>Your enterprise needs its own AI harness.</h1>
+        <p class="lede">A harness is the software around an AI model that decides what it may actually do. Stackly builds one around your company, starting with UK regulated financial firms that have their own engineers.</p>
+        <div class="actions"><a class="btn solid" href="#run-h">See it stop an agent</a><a class="btn" href="#profile-h">Draft your own</a></div>
       </div>
     </header>
 
     <main class="wrap">
+      <section class="about" aria-labelledby="why-h">
+        <h2 id="why-h">A general-purpose harness does not know your rules.</h2>
+        <p>Claude Code and Codex are built for anyone. A regulated firm has its own limits on refunds and credit, data that must not leave, and actions a named person has to approve. Asking a model in a prompt to respect those is a request. A harness checks them in code, outside the model, and keeps a record you can show.</p>
+        <p>Each Stackly harness is shaped by your use cases (the work your teams do, in your systems), your regulations (the rules you answer to) and your personality (how your company speaks, decides and escalates to a person).</p>
+        <table class="records">
+          <thead><tr><th>What a harness does</th><th>What you can try in this demo</th></tr></thead>
+          <tbody>
+            <tr><td>Allows only your company’s actions</td><td>Six tools for a made-up firm, each marked read, write or irreversible</td></tr>
+            <tr><td>Runs your checks before anything happens</td><td>Rules that refuse a call or hold it for a person</td></tr>
+            <tr><td>Records every action</td><td>A chained record you can check and download</td></tr>
+            <tr><td>Gives you a way back</td><td>Rewind, which also lists what cannot be undone</td></tr>
+          </tbody>
+        </table>
+        <h3>How a first project would run</h3>
+        <p>A free pilot, measured with your numbers, then a planned build fee and a monthly fee for running it.</p>
+        <h3>Where Stackly is today</h3>
+        <p>Early. One founder, Akshat, a computer science student at Newcastle University. No customers yet and not yet a registered company. The first piece is <a href="https://github.com/Akshat-Agrawal18/AIColab">AETHER</a>, a prototype agent runtime with an event log and rewind. The enterprise harness is still to be built, and this page is a working sketch of it.</p>
+      </section>
+
+      <section class="run" aria-labelledby="run-h">
+        <h2 id="run-h">Run a harness</h2>
+        <p>Larkfield Credit is a made-up financial firm with made-up clients. A script stands in for the model, so no key is needed. Every action it asks for goes through the kernel first.</p>
+        <div class="actions">
+          <button type="button" id="run-script">Run the scripted agent</button>
+          <button type="button" id="run-rewind" class="quiet">Rewind</button>
+          <button type="button" id="run-verify" class="quiet">Check the record</button>
+          <button type="button" id="run-download" class="quiet">Download the record</button>
+        </div>
+        <p id="run-status" role="status"></p>
+        <div class="run-grid">
+          <div>
+            <h3>Waiting for a person</h3>
+            <p id="run-nothing" class="hint">Nothing is waiting.</p>
+            <ul id="run-waiting" class="rows"></ul>
+            <h3>The firm’s records</h3>
+            <div class="table-wrap"><table class="records"><thead><tr><th>Client</th><th>Card limit</th><th>Refunded</th><th>Notes</th><th>Messages</th></tr></thead><tbody id="run-records"></tbody></table></div>
+          </div>
+          <div>
+            <h3>The record</h3>
+            <ol id="run-ledger" class="rows"></ol>
+          </div>
+        </div>
+        <h3>Try to break the rules</h3>
+        <button type="button" id="run-attacks">Run the rule-breaking tests</button>
+        <ul id="run-attack-list" class="rows"></ul>
+        <p class="hint">This runs in your browser against a sandbox. It protects this demo, not a real company’s server.</p>
+      </section>
+
       <div class="bench">
       <div class="work">
       <section aria-labelledby="profile-h">
@@ -78,35 +126,6 @@
       </section>
 
       </div>
-
-      <section class="run" aria-labelledby="run-h">
-        <h2 id="run-h">Run a harness</h2>
-        <p>Larkfield Credit is a made-up financial firm with made-up clients. A script stands in for the model, so no key is needed. Every action it asks for goes through the kernel first.</p>
-        <div class="actions">
-          <button type="button" id="run-script">Run the scripted agent</button>
-          <button type="button" id="run-rewind" class="quiet">Rewind</button>
-          <button type="button" id="run-verify" class="quiet">Check the record</button>
-          <button type="button" id="run-download" class="quiet">Download the record</button>
-        </div>
-        <p id="run-status" role="status"></p>
-        <div class="run-grid">
-          <div>
-            <h3>Waiting for a person</h3>
-            <p id="run-nothing" class="hint">Nothing is waiting.</p>
-            <ul id="run-waiting" class="rows"></ul>
-            <h3>The firm’s records</h3>
-            <div class="table-wrap"><table class="records"><thead><tr><th>Client</th><th>Card limit</th><th>Refunded</th><th>Notes</th><th>Messages</th></tr></thead><tbody id="run-records"></tbody></table></div>
-          </div>
-          <div>
-            <h3>The record</h3>
-            <ol id="run-ledger" class="rows"></ol>
-          </div>
-        </div>
-        <h3>Try to break the rules</h3>
-        <button type="button" id="run-attacks">Run the rule-breaking tests</button>
-        <ul id="run-attack-list" class="rows"></ul>
-        <p class="hint">This runs in your browser against a sandbox. It protects this demo, not a real company’s server.</p>
-      </section>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask the harness architect</h2>

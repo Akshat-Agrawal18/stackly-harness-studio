@@ -25,7 +25,7 @@ h2{margin:0 0 1rem;font-size:1.6rem}
 .btn:hover,button:hover{background:var(--paper);color:var(--ink)}
 button:disabled{opacity:.45;cursor:not-allowed}
 button.quiet{background:transparent;color:var(--orange-deep);border-color:transparent;padding-inline:.5rem;text-decoration:underline}
-.bench{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(1.5rem,4vw,3rem);align-items:start;padding-block:2.5rem}
+.bench{border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(1.5rem,4vw,3rem);align-items:start;padding-block:2.5rem}
 .work{min-width:0}
 .work section+section{margin-top:2.5rem;padding-top:2rem;border-top:2px solid var(--ink)}
 label{display:block;margin:0 0 .9rem;font-weight:600;font-size:.95rem}
@@ -56,6 +56,11 @@ td:first-child{font-weight:600;overflow-wrap:anywhere;min-width:10rem}
 .verdict .hint{color:var(--dim)}
 .verdict button{width:100%;margin-block:.5rem;background:var(--orange);border-color:var(--orange);color:var(--ink)}
 .verdict button:not(:disabled):hover{background:var(--paper);border-color:var(--paper)}
+.about{padding-block:2.5rem}
+.about h2{max-width:24ch;font-size:clamp(1.6rem,3.5vw,2.5rem)}
+.about p{max-width:70ch}
+.about table{margin-top:1rem}
+.about td{width:50%}
 .run{border-top:2px solid var(--ink);padding-block:2rem}
 .run p{max-width:70ch}
 h3{margin:1.5rem 0 .5rem;font-size:1.15rem;font-weight:800}
