@@ -3,14 +3,18 @@
 Live: https://stackly-harness-studio.vercel.app
 
 An open agentic website for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/).
-Stackly's view is that an enterprise needs its own AI harness, built around its use cases,
-its regulations and its way of working, not a general-purpose one. This studio is a small first
-slice of that idea: someone describes what they want an AI agent to do. Two agents draft the
-**harness** (the tools the agent may use, each marked read, write or irreversible, plus a
-step budget). A fixed, deterministic checker, not a model, decides whether the draft may
-be exported as JSON.
+**Everyone should have their own operating system.** Stackly aims to build an AI-native operating
+system that non-technical people can shape around their own work and preferences. That is the aim,
+and none of it exists yet.
 
-Status: idea-stage prototype by Stackly. No customers, no company, nothing deployed for a client.
+It starts with custom AI harnesses for companies: fitting an agent's tools and guardrails to one
+organisation is the first step towards fitting a whole computer to one person. This studio is a small
+first slice of that step: someone describes what they want an AI agent to do. Two agents draft the
+**harness** (the tools the agent may use, each marked read, write or irreversible, plus a step
+budget). A fixed, deterministic checker, not a model, decides whether the draft may be exported as
+JSON. A second part runs a fictional firm's harness so you can watch it refuse and hold actions.
+
+Status: idea-stage prototype by Stackly. No customers, no registered company, nothing deployed for a client.
 
 ## How it meets the open agentic web spec
 
