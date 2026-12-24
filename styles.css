@@ -19,12 +19,11 @@ h1{margin:1rem 0 .75rem;font-size:clamp(2.25rem,5vw,3.75rem)}
 h2{margin:0 0 1rem;font-size:1.6rem}
 .lede{margin:0;max-width:46ch;font-size:1.2rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
-.btn,button{font:600 1rem var(--face);min-height:2.75rem;padding:.6rem 1.25rem;border:2px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--paper);cursor:pointer;transition:background-color .2s,color .2s,transform .2s}
+.btn,button{font:600 1rem var(--face);min-height:2.75rem;padding:.6rem 1.25rem;border:2px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--paper);cursor:pointer;transition:background-color .2s,color .2s}
 .btn{display:inline-flex;align-items:center;text-decoration:none;background:transparent;color:var(--ink)}
 .btn.solid{background:var(--ink);color:var(--paper)}
-.btn:hover,button:hover{background:var(--paper);color:var(--ink);transform:translateY(-1px)}
-button:active,.btn:active{transform:none}
-button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn:hover,button:hover{background:var(--paper);color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
 button.quiet{background:transparent;color:var(--orange-deep);border-color:transparent;padding-inline:.5rem;text-decoration:underline}
 .bench{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(1.5rem,4vw,3rem);align-items:start;padding-block:2.5rem}
 .work{min-width:0}
@@ -165,4 +164,4 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dd { margin-bottom: 8px; }
 }
 
-#agent-app button { min-height: 0; transform: none; }
+#agent-app button { min-height: 0; }
