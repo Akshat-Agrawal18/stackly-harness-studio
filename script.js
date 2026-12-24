@@ -193,6 +193,7 @@ export class StudioPage {
       for (const text of [tool.name, tool.effect, tool.approval, tool.purpose, tool.undo || "-"]) {
         const cell = document.createElement("td");
         cell.textContent = text;
+        cell.dataset.label = ["Tool", "Effect", "Approval", "Purpose", "Undo"][row.children.length];
         row.append(cell);
       }
       row.children[1].className = `effect effect-${tool.effect}`;

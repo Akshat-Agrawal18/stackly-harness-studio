@@ -5,20 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Stackly Harness Studio: draft an AI harness built around your own business</title>
     <meta name="description" content="An open agentic website. Your enterprise needs its own AI harness. Draft the start of one: which tools it may use, which need a human, and a deterministic check before you export it.">
+    <meta name="theme-color" content="#ed4e1d">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ed4e1d'/%3E%3Cpath d='M6 24h13a6 6 0 0 0 0-12H9' fill='none' stroke='%23150a07' stroke-width='3.5'/%3E%3Cpath d='M14 6l-6 6 6 6' fill='none' stroke='%23150a07' stroke-width='3.5'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800;900&display=swap">
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="script.js"></script>
     <script type="module" src="site.js"></script>
   </head>
   <body>
     <header class="top">
-      <p class="eyebrow">Stackly · idea-stage prototype · open agentic website</p>
-      <h1>Harness Studio</h1>
-      <p class="lede"><strong>Your enterprise needs its own AI harness.</strong> A <strong>harness</strong> is the set of tools an AI agent may use in a business, and the rules around them. Draft one here by hand or by asking the assistant. A fixed checker, not the model, decides whether it is safe enough to export.</p>
+      <div class="wrap">
+        <nav aria-label="Primary"><a class="mark" href="https://stackly-nine.vercel.app/">Stackly</a><a href="https://github.com/Akshat-Agrawal18/stackly-harness-studio">Code on GitHub</a></nav>
+        <h1>Draft your AI harness.</h1>
+        <p class="lede">List what an agent may do in your company. Fixed rules, not the model, decide if it can be exported.</p>
+        <div class="actions"><a class="btn solid" href="#profile-h">Start drafting</a><a class="btn" href="#assistant">Ask the assistant</a></div>
+      </div>
     </header>
 
-    <main>
+    <main class="wrap">
+      <div class="bench">
+      <div class="work">
       <section aria-labelledby="profile-h">
-        <h2 id="profile-h">1. The business</h2>
+        <h2 id="profile-h">The business</h2>
         <form id="profile-form" autocomplete="off">
           <label>Business name <input id="profile-name" maxlength="80" placeholder="For example: Harbour Street Dental"></label>
           <label>What should the agent do? <textarea id="profile-goal" maxlength="300" rows="2" placeholder="For example: answer patient questions and hold appointment slots"></textarea></label>
@@ -31,7 +40,7 @@
       </section>
 
       <section aria-labelledby="tools-h">
-        <h2 id="tools-h">2. The tools</h2>
+        <h2 id="tools-h">The tools an agent may use</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Tool</th><th>Effect</th><th>Approval</th><th>Purpose</th><th>How to undo</th><th><span class="sr">Actions</span></th></tr></thead>
@@ -56,8 +65,9 @@
         <label class="inline">Step budget per request <input id="max-steps" type="number" min="1" max="30" value="12"></label>
       </section>
 
-      <section aria-labelledby="check-h">
-        <h2 id="check-h">3. The check</h2>
+      </div>
+      <section class="verdict" aria-labelledby="check-h">
+        <h2 id="check-h">The check</h2>
         <p id="lint-summary" role="status"></p>
         <ul id="lint-list"></ul>
         <p class="hint">The checker is plain code with fixed rules. It never calls a model, and an agent cannot talk it out of an error.</p>
@@ -66,10 +76,12 @@
         <p id="last-export" role="status"></p>
       </section>
 
+      </div>
+
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask the harness architect</h2>
         <p>Describe your business and the assistant drafts the tools for you, asks a second agent to review the draft, and exports it once you confirm.</p>
-        <p class="assistant-note">Your messages and this page's draft go to the LLM provider you choose in the settings below. Nothing else leaves your browser, and this site never sees your key. You confirm the export before it happens.</p>
+        <p class="assistant-note">Your messages and this page’s draft go to the LLM provider you choose in the settings below. Nothing else leaves your browser, and this site never sees your key. You confirm the export before it happens.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
@@ -82,11 +94,11 @@
       </section>
     </main>
 
-    <footer>
-      <p>An idea-stage prototype by Stackly. There are no customers and no company yet. It is a small, honest demonstration of the
+    <footer class="wrap">
+      <p>An early prototype by Stackly, which is not yet a registered company. It is built on the
         <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">open agentic web specification</a>:
-        the agents are a public JSON file (<a href="harness_studio.network.json">harness_studio.network.json</a>), they run in your browser, and you choose the model and key.
-        Other agent sites can call this network: see <a href="agent-manifest.json">agent-manifest.json</a>.</p>
+        the agents are a <a href="harness_studio.network.json">public JSON file</a> that runs in your browser with the model and key you choose.
+        Other agent sites can call them through the <a href="agent-manifest.json">agent manifest</a>.</p>
     </footer>
   </body>
 </html>

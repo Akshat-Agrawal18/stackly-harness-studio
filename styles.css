@@ -1,41 +1,76 @@
-:root { --ink:#16181d; --muted:#5b6270; --line:#d9dde4; --bg:#f7f8fa; --card:#fff; --accent:#1f4fd8; --bad:#b3261e; --ok:#1a7f4b; --warn:#8a5a00; }
-@media (prefers-color-scheme: dark) { :root { --ink:#eceff4; --muted:#a0a8b8; --line:#2c3340; --bg:#0f1218; --card:#171b23; --accent:#7aa2ff; --bad:#ff8a80; --ok:#6fd49c; --warn:#f2c26b; } }
-* { box-sizing: border-box; }
-body { margin:0 auto; max-width:1000px; padding:24px 16px 56px; font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
-a { color:var(--accent); }
-.top { padding:12px 0 8px; }
-.eyebrow { margin:0; color:var(--muted); font-size:.85rem; letter-spacing:.02em; }
-h1 { margin:.2em 0 .3em; font-size:2.2rem; letter-spacing:-.02em; }
-h2 { margin:0 0 .6em; font-size:1.2rem; }
-.lede { max-width:46em; color:var(--muted); }
-section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:18px 0; }
-label { display:block; margin:0 0 12px; font-weight:600; font-size:.92rem; }
-label.inline { display:inline-block; margin-top:12px; }
-input, textarea, select { display:block; width:100%; margin-top:4px; padding:8px 10px; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:8px; }
-label.inline input { display:inline-block; width:5em; }
-button { font:inherit; font-weight:600; padding:8px 14px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
-@media (prefers-color-scheme: dark) { button { color:#0f1218; } }
-button:disabled { opacity:.45; cursor:not-allowed; }
-button.quiet { background:transparent; color:var(--accent); padding:2px 8px; }
-button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-.hint { color:var(--muted); font-size:.88rem; margin:.4em 0; }
-.table-wrap { overflow-x:auto; }
-table { width:100%; border-collapse:collapse; font-size:.9rem; }
-th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
-th { color:var(--muted); font-weight:600; }
-.effect-read { color:var(--ok); font-weight:600; }
-.effect-write { color:var(--warn); font-weight:600; }
-.effect-irreversible { color:var(--bad); font-weight:600; }
-#add-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:0 14px; align-items:end; margin-top:14px; }
-#lint-summary.ok { color:var(--ok); font-weight:700; }
-#lint-summary.bad, .bad { color:var(--bad); font-weight:600; }
-#lint-list { padding-left:1.2em; margin:.4em 0; }
-#lint-list li.error { color:var(--bad); }
-#lint-list li.warning { color:var(--warn); }
-.sr { position:absolute; left:-9999px; }
-footer { color:var(--muted); font-size:.88rem; }
+/* Hallmark: shape: app screen; theme: the Stackly site's own (orange, ink, Schibsted Grotesk) */
+:root{--orange:#ed4e1d;--orange-deep:#a8330d;--ink:#150a07;--paper:#fbf8f5;--field:#fffdfb;--tint:#f4eeea;--muted:#5b4a44;--line:#e2d8d2;--dim:#c4b3ac;--dark-line:#3b2b26;--glow:#ff8f66;
+--ok:#14663b;--warn:#7a4f00;--bad:#a5211a;--ok-dark:#7fdca8;--warn-dark:#f5c56b;--bad-dark:#ff9a8f;
+--face:"Schibsted Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--face);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.wrap{width:100%;max-width:74rem;margin:0 auto;padding-inline:clamp(1.25rem,4vw,3rem)}
+.top{background:var(--orange);padding-bottom:2.5rem}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.25rem}
+nav a{font-weight:500;text-decoration:none;padding-block:.5rem}
+.mark{font-weight:900;font-size:1.5rem;letter-spacing:-.02em}
+h1,h2{font-weight:900;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h1{margin:1rem 0 .75rem;font-size:clamp(2.25rem,5vw,3.75rem)}
+h2{margin:0 0 1rem;font-size:1.6rem}
+.lede{margin:0;max-width:46ch;font-size:1.2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn,button{font:600 1rem var(--face);min-height:2.75rem;padding:.6rem 1.25rem;border:2px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--paper);cursor:pointer;transition:background-color .2s,color .2s,transform .2s}
+.btn{display:inline-flex;align-items:center;text-decoration:none;background:transparent;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover,button:hover{background:var(--paper);color:var(--ink);transform:translateY(-1px)}
+button:active,.btn:active{transform:none}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.quiet{background:transparent;color:var(--orange-deep);border-color:transparent;padding-inline:.5rem;text-decoration:underline}
+.bench{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(1.5rem,4vw,3rem);align-items:start;padding-block:2.5rem}
+.work{min-width:0}
+.work section+section{margin-top:2.5rem;padding-top:2rem;border-top:2px solid var(--ink)}
+label{display:block;margin:0 0 .9rem;font-weight:600;font-size:.95rem}
+input,textarea,select{display:block;width:100%;min-height:2.75rem;margin-top:.3rem;padding:.55rem .7rem;font:400 1rem var(--face);color:inherit;background:var(--field);border:1px solid var(--muted);border-radius:2px;caret-color:var(--orange-deep)}
+label.inline{display:inline-flex;align-items:center;gap:.75rem;margin-top:1.25rem}
+label.inline input{width:5.5rem;margin:0}
+.hint{color:var(--muted);font-size:.9rem;margin:.6rem 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.6rem .5rem;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted)}
+td:first-child{font-weight:600;overflow-wrap:anywhere;min-width:10rem}
+.effect-read{color:var(--ok);font-weight:600}
+.effect-write{color:var(--warn);font-weight:600}
+.effect-irreversible{color:var(--bad);font-weight:600}
+#add-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem;align-items:end;margin-top:1.5rem}
+#add-form button{justify-self:start;margin-bottom:.9rem}
+.bad{color:var(--bad);font-weight:600}
+.verdict{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:var(--ink);color:var(--paper);border-radius:4px;padding:1.5rem}
+#lint-summary{font-size:1.35rem;font-weight:800;line-height:1.2;margin:0 0 .75rem}
+#lint-summary.ok{color:var(--ok-dark)}
+#lint-summary.bad{color:var(--bad-dark)}
+#lint-list{list-style:none;margin:0;padding:0}
+#lint-list li{padding:.6rem 0;border-top:1px solid var(--dark-line)}
+#lint-list li.error{color:var(--bad-dark)}
+#lint-list li.warning{color:var(--warn-dark)}
+.verdict .hint{color:var(--dim)}
+.verdict button{width:100%;margin-block:.5rem;background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.verdict button:not(:disabled):hover{background:var(--paper);border-color:var(--paper)}
+.sr{position:absolute;left:-9999px}
+footer{color:var(--muted);font-size:.92rem;padding-block:2rem 3rem}
+footer p{max-width:70ch;border-top:1px solid var(--line);padding-top:1.25rem;margin:0}
+@media (max-width:60rem){.bench{grid-template-columns:minmax(0,1fr)}.verdict{position:static;max-height:none}}
+@media (max-width:40rem){
+#add-form{grid-template-columns:minmax(0,1fr)}
+thead{position:absolute;left:-9999px}
+table,tbody,tr,td{display:block}
+tr{padding:.75rem 0;border-bottom:1px solid var(--ink)}
+td{border:0;padding:.15rem 0}
+td[data-label]::before{content:attr(data-label) ": ";font-weight:400;color:var(--muted)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
-.assistant { margin-top: 48px; }
+.assistant { margin-top: 0; padding-block: 2rem; border-top: 2px solid var(--ink); }
 
 /* The runtime reads these variables for its chat, settings and agent panels.
    The chat background below also uses --ns-bg. White text sits on --ns-primary (the
@@ -43,15 +78,15 @@ footer { color:var(--muted); font-size:.88rem; }
    (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
    --ns-accent also underlines the chat header. */
 #agent-app {
-  --ns-font: system-ui, sans-serif;
-  --ns-bg: #ffffff;
-  --ns-fg: #1f2328;
-  --ns-primary: #2563eb;
-  --ns-accent: #2563eb;
-  --ns-border: #d0d7de;
-  --ns-panelbg: #ffffff;
-  --ns-msgbg: #f6f8fa;
-  --ns-muted: #59636e;
+  --ns-font: var(--face);
+  --ns-bg: var(--field);
+  --ns-fg: var(--ink);
+  --ns-primary: var(--orange-deep);
+  --ns-accent: var(--orange-deep);
+  --ns-border: var(--line);
+  --ns-panelbg: var(--field);
+  --ns-msgbg: var(--tint);
+  --ns-muted: var(--muted);
 }
 
 .assistant-panels {
@@ -93,10 +128,10 @@ footer { color:var(--muted); font-size:.88rem; }
    their dark text. Keep the runtime's own backgrounds. */
 #agent-app .ns-devtoggle:not(.on):hover,
 #agent-app .ns-modal-close:hover { background: transparent; }
-#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+#agent-app .ns-w-choice:disabled:hover { background: var(--paper); }
 /* The runtime's message rule hides the partner consent card's own background, and its
    Decline label then has too little contrast. */
-#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-consent { background: var(--tint); }
 /* While a consent card waits, the status line above it already says "Contacting", though
    nothing has been sent. Hide it until the visitor answers. */
 #agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
@@ -111,11 +146,11 @@ footer { color:var(--muted); font-size:.88rem; }
 /* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
    Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
    wrapped buttons lined up on the left. */
-body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog h2 { margin: 0 0 12px; font: 800 1.25em var(--face); }
 body > dialog button { margin-right: 8px; }
 /* site.js's dialog: the details in two columns, and a plain decline button, so the two
    choices do not look the same. */
-.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid var(--muted); border-radius: 12px; padding: 24px; font: 16px var(--face); }
 .assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
 .assistant-review dt { font-weight: 600; }
 .assistant-review dd { margin: 0; overflow-wrap: anywhere; }
@@ -129,3 +164,5 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+
+#agent-app button { min-height: 0; transform: none; }
