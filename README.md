@@ -1,6 +1,6 @@
 # Stackly: a desk that changes to fit how you study
 
-Live: https://stackly-harness-studio.vercel.app
+Live: https://stackly-desk.vercel.app
 
 My entry for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/).
 
