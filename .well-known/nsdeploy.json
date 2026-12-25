@@ -2,13 +2,13 @@
   "protocol": "nsdeploy-link/v1",
   "exports": [
     {
-      "network": "harness_studio",
-      "front_man": "harness_architect",
+      "network": "stackly_desk",
+      "front_man": "desk_helper",
       "aliases": [
-        "harness_studio",
-        "harness_architect"
+        "stackly_desk",
+        "desk_helper"
       ],
-      "url": "harness_studio"
+      "url": "stackly_desk"
     }
   ],
   "imports": [],

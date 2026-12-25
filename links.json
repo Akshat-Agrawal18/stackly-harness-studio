@@ -1,6 +1,18 @@
 {
-  "version": 1,
-  "networks": {
-    "harness_studio": {}
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "stackly_desk",
+      "front_man": "desk_helper",
+      "aliases": [
+        "stackly_desk",
+        "desk_helper"
+      ],
+      "url": "stackly_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
   }
 }

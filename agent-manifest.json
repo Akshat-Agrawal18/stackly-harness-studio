@@ -1,18 +1,22 @@
 {
-  "brand": "Stackly Harness Studio",
+  "brand": "Stackly",
   "networks": [
     {
-      "name": "harness_studio",
-      "front_man": "harness_architect",
-      "hocon": "./harness_studio.network.json",
-      "description": "Describe a business use case and draft the tools, limits and approvals for an AI agent built for it. A fixed checker reviews the draft before you export it.",
-      "tags": ["agentified-website", "harness", "safety"],
+      "name": "stackly_desk",
+      "front_man": "desk_helper",
+      "hocon": "./stackly_desk.network.json",
+      "description": "Say how you study in plain words and the desk on the page changes to fit: notes, jobs, a timer and days.",
+      "tags": [
+        "agentified-website",
+        "students",
+        "personal-computing"
+      ],
       "sample_queries": [
-        "I run a small restaurant. Start a harness for an agent that answers menu questions and holds tables.",
-        "Add a tool called send_sms_confirmation that sends a text to a guest, and check the draft.",
-        "Is my draft safe to export? Explain each finding.",
-        "Download my harness.",
-        "Can you also connect the harness to my live booking system and deploy it?"
+        "I have an exam and I study at night.",
+        "Add my maths homework to my jobs.",
+        "Start a 25 minute timer.",
+        "Delete everything on my desk.",
+        "Can you change my Windows settings?"
       ]
     }
   ],
@@ -29,8 +33,8 @@
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
-    "network": "harness_studio",
-    "front_man": "harness_architect",
+    "network": "stackly_desk",
+    "front_man": "desk_helper",
     "available": false,
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
@@ -41,10 +45,13 @@
     "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "harness_studio",
-        "front_man": "harness_architect",
-        "aliases": ["harness_studio", "harness_architect"],
-        "url": "harness_studio"
+        "network": "stackly_desk",
+        "front_man": "desk_helper",
+        "aliases": [
+          "stackly_desk",
+          "desk_helper"
+        ],
+        "url": "stackly_desk"
       }
     ],
     "imports": [],
@@ -65,16 +72,12 @@
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "get_studio_state",
-      "lint_harness",
-      "set_profile",
-      "add_tool",
-      "remove_tool",
-      "apply_starter",
-      "set_max_steps",
-      "export_harness",
-      "get_run_state",
-      "propose_action"
+      "get_desk",
+      "change_desk",
+      "add_item",
+      "start_timer",
+      "undo_change",
+      "clear_desk"
     ]
   }
 }

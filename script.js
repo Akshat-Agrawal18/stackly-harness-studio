@@ -1,301 +1,242 @@
-// The page of Stackly Harness Studio. The buttons and forms below call the same
-// StudioPage methods that the assistant's site actions call (site-actions.js), so there
-// is one set of rules. The rules themselves live in studio-core.js.
-import { StudioCore } from "./studio-core.js";
+// The page. Its buttons and the agent's actions call the same methods on App.page.
+import { APPS, Desk } from "./desk-core.js";
 
-/**
- * Holds the draft, renders it, and exposes the operations as methods.
- */
-export class StudioPage {
-  /**
-   * Create the page object around an empty draft.
-   */
+const KEY = "stackly-desk";
+const FULL = 25 * 60;
+const inBrowser = typeof document !== "undefined";
+
+// Fixed drawings only. Nothing a person types is ever treated as HTML.
+const PATHS = {
+  notes: "M5 3h11l3 3v15H5z M9 9h6 M9 13h6 M9 17h3",
+  todo: "M4 6l2 2 3-4 M4 16l2 2 3-4 M12 6h8 M12 16h8",
+  timer: "M12 6a8 8 0 1 0 .1 0z M12 10v4l3 2 M9 2h6",
+  days: "M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4",
+  night: "M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z",
+  big: "M3 20L10 4l7 16 M6 14h8 M19 3v6 M16 6h6",
+  one: "M7 4h10v16H7z",
+  mic: "M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M5 11a7 7 0 0 0 14 0 M12 18v3",
+  go: "M5 12l5 5 9-10",
+  undo: "M9 7L4 12l5 5 M4 12h10a6 6 0 0 1 0 12",
+  play: "M7 4l13 8-13 8z",
+  pause: "M8 5v14 M16 5v14",
+  again: "M4 12a8 8 0 1 0 3-6 M7 2v4h4",
+  add: "M12 5v14 M5 12h14",
+  remove: "M6 6l12 12 M18 6L6 18",
+};
+
+export class DeskPage {
   constructor() {
-    this.core = new StudioCore();
-    this.lastExport = null;
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+    this.desk = new Desk(saved);
+    this.left = FULL;
+    this.full = FULL;
+    this.ends = 0;
+    this.ticking = null;
   }
 
-  /**
-   * Return the facts a reader needs: the catalog, the draft and the lint result.
-   *
-   * :return: Plain JSON data with the current version.
-   */
+  // ---- operations, shared with the agent -------------------------------------------
+
   getState() {
-    return {
-      catalog: StudioCore.catalog(),
-      draft: this.core.snapshot(),
-      lint: this.core.lint(),
-      lastExport: this.lastExport,
-    };
+    return { apps: APPS, ...this.desk.snapshot(), timer: { running: Boolean(this.ticking), secondsLeft: this.left } };
   }
 
-  /**
-   * Change the business profile, then redraw.
-   *
-   * :param profile: name, sector and goal, any of them.
-   * :return: The core's result.
-   */
-  setProfile(profile) {
-    return this.after(this.core.setProfile(profile));
+  changeDesk(patch) { return this.done(this.desk.change(patch)); }
+  useWords(text) { return this.done(this.desk.words(text)); }
+  addItem(list, text) { return this.done(this.desk.add(list, text)); }
+  undo() { return this.done(this.desk.undo()); }
+
+  checkClear() {
+    const counts = this.desk.counts();
+    const some = counts.noteLines || counts.jobs || counts.days;
+    return some ? { ok: true, version: this.desk.version, ...counts } : { ok: false, reason: "Nothing is saved yet." };
   }
 
-  /**
-   * Add a tool, then redraw.
-   *
-   * :param tool: name, purpose, effect and optionally approval and undo.
-   * :return: The core's result.
-   */
-  addTool(tool) {
-    return this.after(this.core.addTool(tool));
+  clearDesk({ expectedVersion }) {
+    if (expectedVersion !== this.desk.version) return { ok: false, reason: "The desk changed since it was read. Ask again." };
+    return this.done(this.desk.clear());
   }
 
-  /**
-   * Remove a tool, then redraw.
-   *
-   * :param name: The tool's name.
-   * :return: The core's result.
-   */
-  removeTool(name) {
-    return this.after(this.core.removeTool(name));
+  startTimer(minutes = 25) {
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 120) return { ok: false, reason: "Pick 1 to 120 minutes." };
+    if (!this.desk.setup.open.includes("timer")) this.desk.change({ open: ["timer"] });
+    this.full = this.left = minutes * 60;
+    this.run();
+    return this.done({ ok: true, minutes });
   }
 
-  /**
-   * Add a sector's starter tools, then redraw.
-   *
-   * :param sector: A sector id.
-   * :return: The core's result, with the names added.
-   */
-  applyStarter(sector) {
-    return this.after(this.core.applyStarter(sector));
-  }
-
-  /**
-   * Set the step budget, then redraw.
-   *
-   * :param maxSteps: A whole number from 1 to 30.
-   * :return: The core's result.
-   */
-  setMaxSteps(maxSteps) {
-    return this.after(this.core.setMaxSteps(maxSteps));
-  }
-
-  /**
-   * Check a harness without changing anything. With no argument, checks the draft.
-   *
-   * :param harness: Optional {business, maxSteps, tools}.
-   * :return: The lint result.
-   */
-  lintHarness(harness) {
-    return this.core.lint(harness);
-  }
-
-  /**
-   * Check, without changing anything, whether the draft can be exported now. The
-   * confirmation dialog calls this first, and refuses to open when the answer is no.
-   *
-   * :return: {ok: true, filename, tools, version} or {ok: false, reason}.
-   */
-  checkExport() {
-    const built = this.core.buildSpec();
-    if (!built.ok) {
-      return { ok: false, reason: built.reason, findings: built.findings };
+  done(result) {
+    if (result.ok) {
+      try { localStorage.setItem(KEY, JSON.stringify(this.desk.toSave())); } catch {}
+      this.render();
     }
-    return { ok: true, filename: built.filename, tools: built.tools, version: this.core.version, bytes: built.text.length };
-  }
-
-  /**
-   * Export the draft as a JSON file. The download starts in a browser; nothing is sent
-   * anywhere. A stale version is refused, so the file matches what the visitor reviewed.
-   *
-   * :param args: {expectedVersion}.
-   * :return: A receipt, or {ok: false, reason}.
-   */
-  exportHarness(args) {
-    if (args.expectedVersion !== this.core.version) {
-      return { ok: false, reason: `The draft changed (now version ${this.core.version}, you reviewed ${args.expectedVersion}). Read it again and confirm again.` };
-    }
-    const built = this.core.buildSpec();
-    if (!built.ok) {
-      return { ok: false, reason: built.reason, findings: built.findings };
-    }
-    const started = StudioPage.startDownload(built.filename, built.text);
-    this.lastExport = { filename: built.filename, tools: built.tools, version: this.core.version, downloadStarted: started };
-    this.render();
-    return { ok: true, ...this.lastExport, note: started ? "Download started in the browser. Whether the file was saved is up to the browser." : "No browser here, so no file was written." };
-  }
-
-  /**
-   * Start a browser download of text. Does nothing outside a browser.
-   *
-   * :param filename: The file name.
-   * :param text: The file's content.
-   * :return: True when a download was started.
-   */
-  static startDownload(filename, text) {
-    if (typeof document === "undefined" || typeof Blob === "undefined") {
-      return false;
-    }
-    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(URL.revokeObjectURL.bind(URL, url), 10000);
-    return true;
-  }
-
-  /**
-   * Redraw after an operation and pass its result on.
-   *
-   * :param result: What the core returned.
-   * :return: The same result.
-   */
-  after(result) {
-    this.render();
     return result;
   }
 
-  /**
-   * Redraw the page from the draft. Does nothing outside a browser.
-   */
+  // ---- timer ------------------------------------------------------------------------
+
+  run() {
+    clearInterval(this.ticking);
+    this.ends = Date.now() + this.left * 1000;
+    this.ticking = setInterval(() => this.tickTimer(), 500);
+    this.ticking.unref?.();
+  }
+
+  stop() {
+    clearInterval(this.ticking);
+    this.ticking = null;
+  }
+
+  // Counts from the clock, so it stays right in a background tab.
+  tickTimer() {
+    this.left = Math.max(0, Math.round((this.ends - Date.now()) / 1000));
+    const face = inBrowser && document.querySelector("#face");
+    if (face) {
+      face.textContent = this.mmss();
+      document.querySelector("#bar").value = this.full - this.left;
+    }
+    if (!this.left) { this.stop(); this.say("Time is up!"); this.render(); }
+  }
+
+  mmss() {
+    return String(Math.floor(this.left / 60)).padStart(2, "0") + ":" + String(this.left % 60).padStart(2, "0");
+  }
+
+  // ---- drawing ----------------------------------------------------------------------
+
+  say(text) {
+    if (inBrowser) document.querySelector("#said").textContent = text;
+  }
+
+  icon(name) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", PATHS[name]);
+    svg.append(path);
+    return svg;
+  }
+
+  make(tag, props = {}, ...kids) {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...kids);
+    return node;
+  }
+
+  button(name, label, onclick, showText) {
+    const node = this.make("button", { type: "button", onclick, title: label, ariaLabel: label }, this.icon(name));
+    if (showText) node.append(label);
+    return node;
+  }
+
+  list(key, hint, withTick) {
+    const input = this.make("input", { placeholder: hint, ariaLabel: hint });
+    const add = () => { if (this.addItem(key, input.value).ok) document.querySelector(`#new-${key}`).focus(); };
+    input.id = `new-${key}`;
+    input.onkeydown = (e) => { if (e.key === "Enter") add(); };
+    const items = this.desk.data[key].map((item, i) => {
+      const row = this.make("li", { className: item.done ? "done" : "" });
+      if (withTick) row.append(this.make("input", { type: "checkbox", checked: Boolean(item.done), ariaLabel: "Done: " + item.text, onchange: (e) => { this.desk.tick(i, e.target.checked); this.done({ ok: true }); } }));
+      row.append(this.make("span", { textContent: item.text }), this.button("remove", "Remove " + item.text, () => { this.desk.remove(key, i); this.done({ ok: true }); }));
+      return row;
+    });
+    return [this.make("ul", {}, ...items), this.make("div", { className: "row" }, input, this.button("add", "Add", add))];
+  }
+
+  view(id) {
+    if (id === "notes") {
+      return [this.make("textarea", { value: this.desk.data.notes, ariaLabel: "Notes", placeholder: "Write here", oninput: (e) => { this.desk.type(e.target.value); try { localStorage.setItem(KEY, JSON.stringify(this.desk.toSave())); } catch {} } })];
+    }
+    if (id === "todo") return this.list("todo", "A job to do", true);
+    if (id === "days") return this.list("days", "Monday 10:00 Maths", false);
+    return [
+      this.make("div", { className: "time", id: "face", textContent: this.mmss() }),
+      this.make("progress", { id: "bar", max: this.full, value: this.full - this.left, ariaLabel: "Time used" }),
+      this.make("div", { className: "row" },
+        this.button(this.ticking ? "pause" : "play", this.ticking ? "Pause" : "Start", () => {
+          if (this.ticking) this.stop();
+          else { if (!this.left) this.left = this.full; this.run(); }
+          this.render();
+        }, true),
+        this.button("again", "Again", () => { this.stop(); this.left = this.full; this.render(); }, true)),
+    ];
+  }
+
   render() {
-    if (typeof document === "undefined" || !document.querySelector("#tool-rows")) {
-      return;
-    }
-    const draft = this.core.snapshot();
-    document.querySelector("#profile-name").value = draft.business.name;
-    document.querySelector("#profile-goal").value = draft.business.goal;
-    document.querySelector("#profile-sector").value = draft.business.sector;
-    document.querySelector("#max-steps").value = String(draft.maxSteps);
-    document.querySelector("#draft-version").textContent = `Draft version ${draft.version}`;
-    StudioPage.renderTools(draft.tools, this.removeTool.bind(this));
-    StudioPage.renderLint(this.core.lint());
-    const last = document.querySelector("#last-export");
-    last.textContent = this.lastExport
-      ? `Last export: ${this.lastExport.filename} (${this.lastExport.tools} tools, draft version ${this.lastExport.version}).`
-      : "";
+    if (!inBrowser) return;
+    const screen = document.querySelector("#screen");
+    if (!screen) return;
+    const { setup } = this.desk;
+    for (const key of ["night", "big", "one"]) screen.classList.toggle(key, setup[key]);
+    for (const node of screen.querySelectorAll("[data-app]")) node.setAttribute("aria-pressed", setup.open.includes(node.dataset.app));
+    for (const node of screen.querySelectorAll("[data-look]")) node.setAttribute("aria-pressed", setup[node.dataset.look]);
+    document.querySelector("#desk").replaceChildren(...setup.open.map((id) =>
+      this.make("section", {}, this.make("h3", {}, this.icon(id), APPS[id]), ...this.view(id))));
+    document.querySelector("#undo").disabled = !this.desk.past.length;
   }
 
-  /**
-   * Draw the tool table with text nodes only, so no page or model text becomes markup.
-   *
-   * :param tools: The draft's tools.
-   * :param remove: Called with a tool name to remove it.
-   */
-  static renderTools(tools, remove) {
-    const body = document.querySelector("#tool-rows");
-    body.replaceChildren();
-    document.querySelector("#tool-empty").hidden = tools.length > 0;
-    for (const tool of tools) {
-      const row = document.createElement("tr");
-      for (const text of [tool.name, tool.effect, tool.approval, tool.purpose, tool.undo || "-"]) {
-        const cell = document.createElement("td");
-        cell.textContent = text;
-        cell.dataset.label = ["Tool", "Effect", "Approval", "Purpose", "Undo"][row.children.length];
-        row.append(cell);
+  // A typed or spoken request goes to the AI helper when it has a key, else to the rules.
+  ask(text) {
+    const chat = document.querySelector("#ns-input");
+    if (document.body.dataset.helper === "ready" && chat) {
+      chat.value = text;
+      document.querySelector("#ns-send").click();
+      this.say("Asking the AI helper. Its answer is further down.");
+    } else {
+      const result = this.useWords(text);
+      if (!result.ok) return this.say("I didn’t get that. Try “notes” or “timer”.");
+      this.say(result.changed.join(". ") + ".");
+    }
+    document.querySelector("#words").value = "";
+  }
+
+  wire() {
+    const pictures = (box, attr, labels, press) => {
+      for (const [key, label] of Object.entries(labels)) {
+        const node = this.button(key, label, () => { press(key); }, true);
+        node.dataset[attr] = key;
+        document.querySelector(box).append(node);
       }
-      row.children[1].className = `effect effect-${tool.effect}`;
-      const last = document.createElement("td");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "quiet";
-      button.textContent = "Remove";
-      button.setAttribute("aria-label", `Remove tool ${tool.name}`);
-      button.addEventListener("click", remove.bind(null, tool.name));
-      last.append(button);
-      row.append(last);
-      body.append(row);
-    }
-  }
-
-  /**
-   * Draw the lint findings.
-   *
-   * :param lint: The lint result.
-   */
-  static renderLint(lint) {
-    const head = document.querySelector("#lint-summary");
-    head.textContent = lint.ready
-      ? `Ready to export (${lint.warnings} warning${lint.warnings === 1 ? "" : "s"}).`
-      : `Not ready: ${lint.errors} error${lint.errors === 1 ? "" : "s"}.`;
-    head.className = lint.ready ? "ok" : "bad";
-    const list = document.querySelector("#lint-list");
-    list.replaceChildren();
-    for (const finding of lint.findings) {
-      const item = document.createElement("li");
-      item.className = finding.severity;
-      item.textContent = `${finding.severity === "error" ? "Error" : "Warning"}: ${finding.message}`;
-      list.append(item);
-    }
-    document.querySelector("#export-button").disabled = !lint.ready;
-  }
-
-  /**
-   * Wire the page's own forms and buttons to the methods above.
-   */
-  static wire() {
-    const page = App.page;
-    const select = document.querySelector("#profile-sector");
-    for (const [id, sector] of Object.entries(StudioCore.SECTORS)) {
-      const option = document.createElement("option");
-      option.value = id;
-      option.textContent = sector.label;
-      select.append(option);
-    }
-    const message = document.querySelector("#form-message");
-    const report = function report(result) {
-      message.textContent = result.ok ? "" : result.reason;
-      return result;
     };
-    document.querySelector("#profile-form").addEventListener("submit", function onSubmit(event) {
-      event.preventDefault();
+    pictures("#apps", "app", APPS, (id) => {
+      const open = this.desk.setup.open.includes(id);
+      this.changeDesk(open ? { close: [id] } : { open: [id] });
+      this.say(`${APPS[id]} ${open ? "closed" : "opened"}.`);
     });
-    document.querySelector("#profile-form").addEventListener("input", function onInput() {
-      page.setProfile({
-        name: document.querySelector("#profile-name").value,
-        goal: document.querySelector("#profile-goal").value,
-      });
+    pictures("#looks", "look", { night: "Night", big: "Big", one: "One" }, (key) => {
+      this.changeDesk({ [key]: !this.desk.setup[key] });
+      this.say("Done.");
     });
-    document.querySelector("#starter-button").addEventListener("click", function onStarter() {
-      report(page.applyStarter(select.value || "restaurant"));
-    });
-    document.querySelector("#add-form").addEventListener("submit", function onAdd(event) {
-      event.preventDefault();
-      const form = new FormData(event.target);
-      const result = report(page.addTool({
-        name: form.get("name"),
-        purpose: form.get("purpose"),
-        effect: form.get("effect"),
-        undo: form.get("undo"),
-      }));
-      if (result.ok) {
-        event.target.reset();
-      }
-    });
-    document.querySelector("#max-steps").addEventListener("change", function onSteps(event) {
-      report(page.setMaxSteps(Number(event.target.value)));
-    });
-    document.querySelector("#export-button").addEventListener("click", function onExport() {
-      const check = page.checkExport();
-      if (!check.ok) {
-        report(check);
-        return;
-      }
-      report(page.exportHarness({ expectedVersion: check.version }));
-    });
-    page.render();
+    document.querySelector("#go").append(this.icon("go"));
+    document.querySelector("#undo").append(this.icon("undo"));
+    document.querySelector("#undo").onclick = () => this.say(this.undo().ok ? "Undone." : "Nothing to undo.");
+    document.querySelector("#ask").onsubmit = (e) => {
+      e.preventDefault();
+      const text = document.querySelector("#words").value.trim();
+      if (text) this.ask(text);
+    };
+    for (const chip of document.querySelectorAll("[data-say]")) chip.onclick = () => this.ask(chip.dataset.say);
+
+    // Talking is offered only where the browser has speech recognition.
+    const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (Speech) {
+      const mic = document.querySelector("#mic");
+      mic.hidden = false;
+      mic.append(this.icon("mic"));
+      mic.onclick = () => {
+        const heard = new Speech();
+        heard.onresult = (e) => this.ask(e.results[0][0].transcript);
+        heard.onerror = () => this.say("I could not hear you.");
+        heard.onend = () => mic.setAttribute("aria-pressed", "false");
+        mic.setAttribute("aria-pressed", "true");
+        this.say("Listening");
+        heard.start();
+      };
+    }
+    this.render();
   }
 }
 
-/**
- * The module's single entry point. site-actions.js and site.js import App.
- */
-export class App {
-  static page = new StudioPage();
-}
-
-if (typeof document !== "undefined") {
-  StudioPage.wire();
-}
+export const App = { page: new DeskPage() };
+if (inBrowser) App.page.wire();

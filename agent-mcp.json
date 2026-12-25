@@ -1,7 +1,7 @@
 {
   "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "harness_studio",
-  "front_man": "harness_architect",
+  "network": "stackly_desk",
+  "front_man": "desk_helper",
   "available": false,
   "reason": "This is a static bundle; a public MCP facade requires an application host."
 }

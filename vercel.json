@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/(agent-manifest.json|harness_studio.network.json|links.json|agent-mcp.json)",
+      "source": "/(agent-manifest.json|stackly_desk.network.json|links.json|agent-mcp.json)",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",

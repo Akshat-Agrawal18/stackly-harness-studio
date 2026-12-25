@@ -3,15 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Stackly: everyone should have their own operating system</title>
-    <meta name="description" content="Stackly aims to build an AI-native operating system for non-technical people. It starts with custom AI harnesses for companies. Try the working first step.">
+    <title>Stackly: a desk that changes to fit how you study</title>
+    <meta name="description" content="Say how you study in plain words and the desk changes to fit. An early prototype of Stackly, an AI-native operating system for students who can’t code.">
     <meta name="theme-color" content="#ed4e1d">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ed4e1d'/%3E%3Cpath d='M6 24h13a6 6 0 0 0 0-12H9' fill='none' stroke='%23150a07' stroke-width='3.5'/%3E%3Cpath d='M14 6l-6 6 6 6' fill='none' stroke='%23150a07' stroke-width='3.5'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap">
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="script.js"></script>
-    <script type="module" src="run.js"></script>
     <script type="module" src="site.js"></script>
   </head>
   <body>
@@ -19,120 +18,70 @@
       <div class="wrap">
         <nav aria-label="Primary"><a class="mark" href="https://stackly-nine.vercel.app/">Stackly</a><a href="https://github.com/Akshat-Agrawal18/stackly-harness-studio">Code on GitHub</a></nav>
         <h1>Everyone should have their own operating system.</h1>
-        <p class="lede">Stackly aims to build an AI-native operating system that non-technical people can shape around their own work and preferences. That is the aim, and none of it exists yet. What you can try here is the first step.</p>
-        <div class="actions"><a class="btn solid" href="#run-h">See it stop an agent</a><a class="btn" href="#profile-h">Draft your own</a></div>
+        <p class="lede">I’m building one for students who can’t code. Below is a first, tiny piece of it. Say how you study and it changes to fit you.</p>
       </div>
     </header>
 
     <main class="wrap">
-      <section class="about" aria-labelledby="why-h">
-        <h2 id="why-h">The first step is a harness built around one company.</h2>
-        <p>It starts with custom AI harnesses for companies: fitting an agent's tools and guardrails to one organisation is the first step towards fitting a whole computer to one person.</p>
-        <p>A harness is the software around an AI model that decides what it may actually do. We are starting with UK regulated financial firms that have their own engineers. General-purpose ones such as Claude Code and Codex are built for anyone. A regulated firm has its own limits on refunds and credit, data that must not leave, and actions a named person has to approve. Asking a model in a prompt to respect those is a request. A harness checks them in code, outside the model, and keeps a record you can show.</p>
-        <p>Each Stackly harness is shaped by your use cases (the work your teams do, in your systems), your regulations (the rules you answer to) and your personality (how your company speaks, decides and escalates to a person).</p>
-        <table class="records">
-          <thead><tr><th>What a harness does</th><th>What you can try in this demo</th></tr></thead>
-          <tbody>
-            <tr><td>Allows only your company’s actions</td><td>Six tools for a made-up firm, each marked read, write or irreversible</td></tr>
-            <tr><td>Runs your checks before anything happens</td><td>Rules that refuse a call or hold it for a person</td></tr>
-            <tr><td>Records every action</td><td>A chained record you can check and download</td></tr>
-            <tr><td>Gives you a way back</td><td>Rewind, which also lists what cannot be undone</td></tr>
-          </tbody>
-        </table>
-        <h3>How a first project would run</h3>
-        <p>A free pilot, measured with your numbers, then a planned build fee and a monthly fee for running it.</p>
-        <h3>Where Stackly is today</h3>
-        <p>Early. One founder, Akshat, a computer science student at Newcastle University. No customers yet and not yet a registered company. The first piece is <a href="https://github.com/Akshat-Agrawal18/AIColab">AETHER</a>, a prototype agent runtime with an event log and rewind. The enterprise harness is still to be built, and this page is a working sketch of it. The operating system has not been started.</p>
+      <section aria-labelledby="try-h">
+        <h2 id="try-h">Try it</h2>
+        <p class="chips">Tap something a student might say:
+          <button type="button" data-say="I have an exam and I study at night">I have an exam and I study at night</button>
+          <button type="button" data-say="show my timetable and my homework">Show my timetable and my homework</button>
+          <button type="button" data-say="bigger text, I need to focus on my notes">Bigger text, I need to focus</button>
+        </p>
+        <div id="screen" class="screen">
+          <div id="looks" role="group" aria-label="Look"></div>
+          <div id="apps" role="group" aria-label="Apps"></div>
+          <div id="desk"></div>
+          <form id="ask">
+            <p id="said" role="status">Tap a picture, or say what you need.</p>
+            <div class="row">
+              <button type="button" id="mic" aria-label="Talk" title="Talk" hidden></button>
+              <input id="words" aria-label="Say or type what you need" placeholder="Or type here" autocomplete="off">
+              <button id="go" class="go" aria-label="Do it" title="Do it"></button>
+              <button type="button" id="undo" aria-label="Undo" title="Undo" disabled></button>
+            </div>
+          </form>
+        </div>
+        <noscript><p>The desk needs JavaScript.</p></noscript>
       </section>
 
-      <section class="run" aria-labelledby="run-h">
-        <h2 id="run-h">Run a harness</h2>
-        <p>Larkfield Credit is a made-up financial firm with made-up clients. A script stands in for the model, so no key is needed. Every action it asks for goes through the kernel first.</p>
-        <div class="actions">
-          <button type="button" id="run-script">Run the scripted agent</button>
-          <button type="button" id="run-rewind" class="quiet">Rewind</button>
-          <button type="button" id="run-verify" class="quiet">Check the record</button>
-          <button type="button" id="run-download" class="quiet">Download the record</button>
-        </div>
-        <p id="run-status" role="status"></p>
-        <div class="run-grid">
+      <section aria-labelledby="why-h">
+        <h2 id="why-h">Why I’m making it</h2>
+        <p>Right now you pick macOS or Windows and then get used to it. I don’t think that should be the only choice. You shouldn’t need to code to get a computer that works the way you do.</p>
+        <p>I’m starting with students, because I am one and I can sit next to people at Newcastle University and watch them use it.</p>
+      </section>
+
+      <section aria-labelledby="now-h">
+        <h2 id="now-h">What works, and what doesn’t yet</h2>
+        <div class="two">
           <div>
-            <h3>Waiting for a person</h3>
-            <p id="run-nothing" class="hint">Nothing is waiting.</p>
-            <ul id="run-waiting" class="rows"></ul>
-            <h3>The firm’s records</h3>
-            <div class="table-wrap"><table class="records"><thead><tr><th>Client</th><th>Card limit</th><th>Refunded</th><th>Notes</th><th>Messages</th></tr></thead><tbody id="run-records"></tbody></table></div>
+            <h3>Works today</h3>
+            <ul>
+              <li>Tap a picture to open notes, jobs, a timer or your days.</li>
+              <li>Type a few words and the desk changes. No AI and no key needed, but it only knows simple words.</li>
+              <li>Undo takes back the last change.</li>
+              <li>What you write is saved in your browser.</li>
+            </ul>
           </div>
           <div>
-            <h3>The record</h3>
-            <ol id="run-ledger" class="rows"></ol>
+            <h3>Doesn’t yet</h3>
+            <ul>
+              <li>It isn’t an operating system. It’s one web page and can’t touch your computer.</li>
+              <li>The AI helper needs your own key, and I haven’t tested it with a real model yet.</li>
+              <li>No student has tried it yet.</li>
+              <li>Talking works only in some browsers, and some send your voice to their own service.</li>
+            </ul>
           </div>
         </div>
-        <h3>Try to break the rules</h3>
-        <button type="button" id="run-attacks">Run the rule-breaking tests</button>
-        <ul id="run-attack-list" class="rows"></ul>
-        <p class="hint">This runs in your browser against a sandbox. It protects this demo, not a real company’s server.</p>
       </section>
-
-      <div class="bench">
-      <div class="work">
-      <section aria-labelledby="profile-h">
-        <h2 id="profile-h">The business</h2>
-        <form id="profile-form" autocomplete="off">
-          <label>Business name <input id="profile-name" maxlength="80" placeholder="For example: Harbour Street Dental"></label>
-          <label>What should the agent do? <textarea id="profile-goal" maxlength="300" rows="2" placeholder="For example: answer patient questions and hold appointment slots"></textarea></label>
-          <label>Starter sector
-            <select id="profile-sector"><option value="">Choose a starter set…</option></select>
-          </label>
-          <button type="button" id="starter-button">Add starter tools</button>
-          <p class="hint">Starter tools are our illustrations of common tasks, not data about any real business. Edit or remove them.</p>
-        </form>
-      </section>
-
-      <section aria-labelledby="tools-h">
-        <h2 id="tools-h">The tools an agent may use</h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Tool</th><th>Effect</th><th>Approval</th><th>Purpose</th><th>How to undo</th><th><span class="sr">Actions</span></th></tr></thead>
-            <tbody id="tool-rows"></tbody>
-          </table>
-        </div>
-        <p id="tool-empty" class="hint">No tools yet. Add starter tools above, add one below, or ask the assistant.</p>
-        <form id="add-form" autocomplete="off">
-          <label>Name <input name="name" required placeholder="check_stock"></label>
-          <label>Purpose <input name="purpose" required maxlength="200" placeholder="Check stock for one product."></label>
-          <label>Effect
-            <select name="effect">
-              <option value="read">read: looks something up</option>
-              <option value="write">write: changes something undoable</option>
-              <option value="irreversible">irreversible: needs a human</option>
-            </select>
-          </label>
-          <label>How to undo <input name="undo" maxlength="200" placeholder="Only for write tools"></label>
-          <button type="submit">Add tool</button>
-        </form>
-        <p id="form-message" role="alert" class="bad"></p>
-        <label class="inline">Step budget per request <input id="max-steps" type="number" min="1" max="30" value="12"></label>
-      </section>
-
-      </div>
-      <section class="verdict" aria-labelledby="check-h">
-        <h2 id="check-h">The check</h2>
-        <p id="lint-summary" role="status"></p>
-        <ul id="lint-list"></ul>
-        <p class="hint">The checker is plain code with fixed rules. It never calls a model, and an agent cannot talk it out of an error.</p>
-        <button type="button" id="export-button">Export harness as JSON</button>
-        <span id="draft-version" class="hint"></span>
-        <p id="last-export" role="status"></p>
-      </section>
-
-      </div>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask the harness architect</h2>
-        <p>Describe your business and the assistant drafts the tools for you, asks a second agent to review the draft, and exports it once you confirm.</p>
-        <p class="assistant-note">Your messages and this page’s draft go to the LLM provider you choose in the settings below. Nothing else leaves your browser, and this site never sees your key. You confirm the export before it happens.</p>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <h2 id="assistant-heading">Ask the AI helper</h2>
+        <p>With a real model you can say it any way you like. It can change the desk, save things and start a timer. It has to ask you before it deletes anything.</p>
+        <p class="assistant-note">With a key, what you say and what is on the desk, including your notes, go to the AI provider you pick. Stackly never sees your key.</p>
+        <p id="assistant-status" role="status">Connecting the AI helper… If this message stays, it could not load. The desk still works.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
@@ -142,13 +91,15 @@
           <div data-ns-slot="settings"></div>
         </div>
       </section>
+
+      <section aria-labelledby="web-h">
+        <h2 id="web-h">How it fits the open agentic web</h2>
+        <p>The helper is a <a href="stackly_desk.network.json">public JSON file</a> that runs in your browser with the model you choose, following the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">open agentic web specification</a>. Another agent site can read the <a href="agent-manifest.json">manifest</a> and ask this one which desk would suit a student. It only gets a suggestion back and never sees your desk.</p>
+      </section>
     </main>
 
     <footer class="wrap">
-      <p>An early prototype by Stackly, which is not yet a registered company. It is built on the
-        <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">open agentic web specification</a>:
-        the agents are a <a href="harness_studio.network.json">public JSON file</a> that runs in your browser with the model and key you choose.
-        Other agent sites can call them through the <a href="agent-manifest.json">agent manifest</a>.</p>
+      <p>I’m Akshat. I study computer science at Newcastle University, and right now Stackly is just me. It isn’t a registered company yet.</p>
     </footer>
   </body>
 </html>

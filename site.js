@@ -16,7 +16,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "Tell me about your business and what you want an AI agent to do for it. I will draft its tools, have a second agent review them, and export the harness when you confirm.";
+  static GREETING = "Tell me how you study and I’ll set up the desk. For example: I have an exam and I work at night.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -24,11 +24,11 @@ export class AssistantMount {
    * leave this empty.
    */
   static DIALOGS = {
-    "export_harness": {
-      title: "Download this harness?",
-      sentence: "Your browser will download the harness below as a JSON file. Nothing is sent anywhere.",
-      confirm: "Download the file",
-      decline: "Don't download",
+    "clear_desk": {
+      title: "Delete everything on the desk?",
+      sentence: "Your notes, jobs and days are removed from this browser. You cannot undo this.",
+      confirm: "Delete it all",
+      decline: "Keep it",
     },
   };
 
@@ -53,16 +53,17 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
+      document.body.dataset.helper = needsKey ? "needs-key" : "ready";
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+        ? "The AI helper needs your own AI provider key. Add it in AI model settings below. Everything above works without it."
+        : "The AI helper is connected to the desk.";
       if (!needsKey) {
         AssistantMount.greet();
       }
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
-      status.textContent = "The assistant could not load. You can still use the page directly.";
+      status.textContent = "The AI helper could not load. The desk still works.";
       console.error("Assistant startup failed", error);
       return null;
     }
@@ -213,23 +214,15 @@ export class AssistantMount {
    * :return: Details by label, {refusal: reason}, or {} when the action has none.
    */
   static reviewDetails(action, args) {
-    if (action === "export_harness") {
-      const check = App.page.checkExport();
+    if (action === "clear_desk") {
+      const check = App.page.checkClear();
       if (!check.ok) {
         return { refusal: check.reason };
       }
       if (args.expectedVersion !== check.version) {
-        return { refusal: `The draft changed since it was read (now version ${check.version}). Ask again.` };
+        return { refusal: "The desk changed since it was read. Ask again." };
       }
-      const draft = App.page.getState().draft;
-      return {
-        "File": check.filename,
-        "Business": draft.business.name || "(no name yet)",
-        "Tools": draft.tools.map((tool) => `${tool.name} (${tool.effect})`).join(", "),
-        "Step budget": draft.maxSteps,
-        "Draft version": draft.version,
-        "Checker": "Passed with no errors",
-      };
+      return { "Lines of notes": check.noteLines, "Jobs": check.jobs, "Days": check.days };
     }
     return {};
   }
