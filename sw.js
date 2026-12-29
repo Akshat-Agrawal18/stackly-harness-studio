@@ -1,6 +1,6 @@
 // Lets the desk open without the internet. The network comes first, so updates show at once.
-const CACHE = 'desk-v1';
-const SHELL = ['./', 'styles.css', 'script.js', 'site.js', 'desk-core.js', 'site-actions.js', 'app.js', 'manifest.webmanifest', 'icon-192.png'];
+const CACHE = 'desk-v2';
+const SHELL = ['./', 'styles.css', 'script.js', 'site.js', 'desk-core.js', 'site-actions.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'fonts/schibsted-grotesk.woff2'];
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(

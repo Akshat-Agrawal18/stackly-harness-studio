@@ -1,7 +1,8 @@
 {
   "name": "Stackly desk",
   "short_name": "Desk",
-  "description": "A desk that changes to fit how you study.",
+  "description": "A free study desk with a timer, notes, jobs and your days.",
+  "categories": ["education", "productivity"],
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
