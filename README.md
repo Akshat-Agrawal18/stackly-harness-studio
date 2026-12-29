@@ -1,5 +1,7 @@
 # Stackly: a desk that changes to fit how you study
 
+A study desk in your browser that changes to fit how you study. **[See what it does and get it](https://akshat-apps.vercel.app/stackly-desk)**
+
 Live: https://stackly-desk.vercel.app
 
 My entry for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/).
