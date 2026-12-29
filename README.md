@@ -43,6 +43,12 @@ operating system, no student has tried it, and Stackly is just me: idea stage, n
 Another agent site can ask which desk would suit a student. It gets a suggestion back and never sees
 anyone's desk.
 
+## Install it
+
+Open the live page and press **Install it as an app** (Chrome, Edge, Android), or on an iPhone use **Share → Add to Home Screen**. It then opens without the internet.
+
+The page counts visitors by sending a random number once a day, nothing you type. There is a switch in the footer, and it respects Do Not Track.
+
 ## Run it
 
 Needs Node 22+. From this folder:

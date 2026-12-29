@@ -7,11 +7,14 @@
     <meta name="description" content="Say how you study in plain words and the desk changes to fit. An early prototype of Stackly, an AI-native operating system for students who can’t code.">
     <meta name="theme-color" content="#ed4e1d">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ed4e1d'/%3E%3Cpath d='M6 24h13a6 6 0 0 0 0-12H9' fill='none' stroke='%23150a07' stroke-width='3.5'/%3E%3Cpath d='M14 6l-6 6 6 6' fill='none' stroke='%23150a07' stroke-width='3.5'/%3E%3C/svg%3E">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap">
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="script.js"></script>
     <script type="module" src="site.js"></script>
+    <script type="module" src="app.js"></script>
   </head>
   <body>
     <header class="top">
@@ -19,6 +22,7 @@
         <nav aria-label="Primary"><a class="mark" href="https://stackly-nine.vercel.app/">Stackly</a><a href="https://github.com/Akshat-Agrawal18/stackly-harness-studio">Code on GitHub</a></nav>
         <h1>Everyone should have their own operating system.</h1>
         <p class="lede">I’m building one for students who can’t code. Below is a first, tiny piece of it. Say how you study and it changes to fit you.</p>
+        <p><button type="button" id="install" class="install" hidden>Install it as an app</button></p>
       </div>
     </header>
 
@@ -100,6 +104,7 @@
 
     <footer class="wrap">
       <p>I’m Akshat. I study computer science at Newcastle University, and right now Stackly is just me. It isn’t a registered company yet.</p>
+      <p>To count visitors, this page sends a random number once a day. Nothing you type is sent. <button type="button" id="count-toggle">Turn counting off</button></p>
     </footer>
   </body>
 </html>
