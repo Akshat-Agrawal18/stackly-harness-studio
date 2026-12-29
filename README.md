@@ -47,7 +47,7 @@ anyone's desk.
 
 Open the live page and press **Install it as an app** (Chrome, Edge, Android), or on an iPhone use **Share → Add to Home Screen**. It then opens without the internet.
 
-The page counts visitors by sending a random number once a day, nothing you type. There is a switch in the footer, and it respects Do Not Track.
+If you press **Count me** at the bottom of the page, it sends a random number once a day so I can count visitors, nothing you type. It is off until you do, and it respects Do Not Track.
 
 ## Run it
 
