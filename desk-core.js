@@ -26,7 +26,7 @@ export function shape(words, current = START) {
   const clauses = String(words).toLowerCase().replace(/’/g, "'")
     .split(/[.;,!?]|\bbut\b|\band (?=(?:add|open|show|remove|close|hide|make|use)\b)/);
   for (const clause of clauses) {
-    const negative = /\b(no|not|remove|close|hide|without|don't|dont)\b/.test(clause);
+    const negative = /\b(no|not|never|remove|close|hide|without|stop|don't|dont|can't|cant|get rid of|(turn|switch) off)\b/.test(clause);
     if (/\b(add|also|open|too)\b/.test(clause)) adding = true;
     const found = Object.keys(WORDS)
       .map((id) => [id, clause.search(WORDS[id])])
@@ -38,7 +38,9 @@ export function shape(words, current = START) {
     else if (/\b(light|bright|mornings?|daytime)\b/.test(clause)) next.night = negative;
     if (/\b(bigger|larger|big text|large text|hard to (see|read))\b/.test(clause)) next.big = !negative;
     else if (/\b(smaller|normal text)\b/.test(clause)) next.big = false;
-    if (/\b(calm|quiet|focus|distract\w*|simple|one thing)\b/.test(clause)) next.one = !negative;
+    // "No distractions" asks for the calm layout, so a distraction is wanted gone either way.
+    if (/\bdistract/.test(clause)) next.one = true;
+    else if (/\b(calm|quiet|focus|simple|one thing)\b/.test(clause)) next.one = !negative;
   }
   const keep = [...new Set(wanted)].filter((id) => !unwanted.includes(id));
   if (keep.length && !adding && !unwanted.length) next.open = keep;
